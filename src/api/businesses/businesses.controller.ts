@@ -43,7 +43,7 @@ export const createBusiness = async (req: Request, res: Response) => {
 export const updateBusiness = async (req: Request, res: Response) => {
     try {
     const { id } = req.params;
-    const business = await Businesses.findByIdAndUpdate(id);
+    const business = await Businesses.findByIdAndUpdate(id, req.body, { new: true });
 
     if (!business) {
         return res.status(404).json({

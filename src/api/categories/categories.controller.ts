@@ -43,7 +43,7 @@ export const createCategory = async (req: Request, res: Response) => {
 export const updateCategory = async (req: Request, res: Response) => {
     try {
     const { id } = req.params;
-    const category = await Categories.findByIdAndUpdate(id);
+    const category = await Categories.findByIdAndUpdate(id, req.body, { new: true });
 
     if (!category) {
         return res.status(404).json({
