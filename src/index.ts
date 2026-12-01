@@ -3,6 +3,10 @@ import cors from "cors";
 import 'dotenv/config';
 import { BusinessesRouter } from "./api/businesses/businesses.routes.js";
 import db from "./config/db.js";
+import dns from "node:dns";
+import { CategoriesRoutes } from "./api/categories/categories.routes.js";
+
+dns.setServers(["8.8.8.8", "8.8.4.4"]);
 
 db.connect();
 
@@ -18,6 +22,7 @@ app.get("/", (req: Request, res: Response) => {
 });
 
 app.use("/businesses", BusinessesRouter);
+app.use("/categories", CategoriesRoutes);
 
 app.listen(PORT, () => {
 	console.log(`Servidor funcionando en http://localhost:${PORT}`);
