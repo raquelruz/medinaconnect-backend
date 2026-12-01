@@ -9,7 +9,8 @@
     "dev": "nodemon --watch src --ext ts --exec \"tsc && node dist/index.js\"",
     "businessesSeed": "node dist/api/businesses/businesses.seed.js",
     "usersSeed": "node dist/api/users/users.seed.js",
-    "categoriesSeed": "node dist/api/categories/categories.seed.js"
+    "categoriesSeed": "node dist/api/categories/categories.seed.js",
+    "promotionsSeed": "node dist/api/promotions/promotions.seed.js"
   },
   "keywords": [],
   "author": "Raquel Ruiz",
